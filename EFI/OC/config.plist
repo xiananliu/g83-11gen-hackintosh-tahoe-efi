@@ -468,6 +468,8 @@
 			<dict>
 				<key>Base</key>
 				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
 				<key>Comment</key>
 				<string>I2CN=SDS0 -&gt; I2CN=1; expose TPD0 ACPI device</string>
 				<key>Count</key>
@@ -500,10 +502,12 @@
 				<key>TableSignature</key>
 				<data>
 				</data>
-				<key>BaseSkip</key>
-				<integer>0</integer>
 			</dict>
 			<dict>
+				<key>Base</key>
+				<string></string>
+				<key>BaseSkip</key>
+				<integer>0</integer>
 				<key>Comment</key>
 				<string>TPD0 _STA -&gt; Return(0x0F); bypass TPDT/I2CN condition</string>
 				<key>Count</key>
@@ -516,6 +520,9 @@
 				</data>
 				<key>Limit</key>
 				<integer>0</integer>
+				<key>Mask</key>
+				<data>
+				</data>
 				<key>OemTableId</key>
 				<data>
 				</data>
@@ -531,13 +538,6 @@
 				<key>TableLength</key>
 				<integer>0</integer>
 				<key>TableSignature</key>
-				<data>
-				</data>
-				<key>Base</key>
-				<string></string>
-				<key>BaseSkip</key>
-				<integer>0</integer>
-				<key>Mask</key>
 				<data>
 				</data>
 			</dict>
@@ -1741,6 +1741,24 @@
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/S0ixStandby</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>DeepIdleInputWake.kext</string>
+				<key>Comment</key>
+				<string>Wake from Deep Idle via internal keyboard/trackpad (avoid EC GPE 0x6E wake)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/DeepIdleInputWake</string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
