@@ -1196,7 +1196,7 @@
 				<key>BundlePath</key>
 				<string>SimpleHDA.kext</string>
 				<key>Comment</key>
-				<string>SimpleHDA v1.0.2 - Tahoe and later; follows AppleALC</string>
+				<string>SimpleHDA v1.0.3 - Tahoe and later; follows AppleALC</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1628,7 +1628,7 @@
 				<key>BundlePath</key>
 				<string>BTLEAdvFixup-Sequoia.kext</string>
 				<key>Comment</key>
-				<string>BTLEAdvFixup 0.9.11 (Sequoia)</string>
+				<string>BTLEAdvFixup 0.9.13 (Sequoia)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1646,7 +1646,7 @@
 				<key>BundlePath</key>
 				<string>BTLEAdvFixup-Tahoe.kext</string>
 				<key>Comment</key>
-				<string>BTLEAdvFixup 0.9.11 (Tahoe)</string>
+				<string>BTLEAdvFixup 0.9.13 (Tahoe)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1664,7 +1664,7 @@
 				<key>BundlePath</key>
 				<string>ForbiddenItlwm-Tahoe.kext</string>
 				<key>Comment</key>
-				<string>ForbiddenItlwm 0.7.0-beta.2 (Tahoe)</string>
+				<string>ForbiddenItlwm 0.7.0-beta.4 (Tahoe)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1682,7 +1682,7 @@
 				<key>BundlePath</key>
 				<string>ForbiddenItlwm-Sequoia.kext</string>
 				<key>Comment</key>
-				<string>ForbiddenItlwm 0.7.0-beta.2 (Sequoia)</string>
+				<string>ForbiddenItlwm 0.7.0-beta.4 (Sequoia)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1736,11 +1736,29 @@
 				<key>BundlePath</key>
 				<string>S0ixStandby.kext</string>
 				<key>Comment</key>
-				<string>S0ixStandby v0.5.19 Release</string>
+				<string>S0ixStandby v0.9.2 Release</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
 				<string>Contents/MacOS/S0ixStandby</string>
+				<key>MaxKernel</key>
+				<string></string>
+				<key>MinKernel</key>
+				<string></string>
+				<key>PlistPath</key>
+				<string>Contents/Info.plist</string>
+			</dict>
+			<dict>
+				<key>Arch</key>
+				<string>Any</string>
+				<key>BundlePath</key>
+				<string>DeepIdleInputWake.kext</string>
+				<key>Comment</key>
+				<string>Wake from Deep Idle via internal keyboard/trackpad (avoid EC GPE 0x6E wake)</string>
+				<key>Enabled</key>
+				<true/>
+				<key>ExecutablePath</key>
+				<string>Contents/MacOS/DeepIdleInputWake</string>
 				<key>MaxKernel</key>
 				<string></string>
 				<key>MinKernel</key>
@@ -2043,7 +2061,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-allow3d -disablegfxfirmware -igfxdvmt -vi2c-force-polling alcid=11 -wex-cdclk-sanitize -wex-edp-rate-auto -wex-blfix -wex-hdmi-clock600 -wex-hdmi-scdc-write -tgldmic -s0ixd3 -btleadv -s0ixishpm s0ixishdelay=240 -s0ixhdapm s0ixhdapg=0</string>
+				<string>-allow3d -disablegfxfirmware -igfxdvmt -vi2c-force-polling alcid=11 -wex-cdclk-sanitize -wex-edp-rate-auto -wex-blfix -wex-hdmi-clock600 -wex-hdmi-scdc-write -tgldmic -s0ixd3 -btleadv -s0ixishpm s0ixishdelay=240 -s0ixhdapm s0ixhdapg=0 -s0ixlans0ix -s0ixpwrbtnwake -s0ixecfilter s0ixecignore=11, -s0ixrtsxpm -s0ixlanphyreach -s0ixwifipm -s0ixlanpm -itlwmlidwake</string>
 				<key>csr-active-config</key>
 				<data>
 				AwgAAA==

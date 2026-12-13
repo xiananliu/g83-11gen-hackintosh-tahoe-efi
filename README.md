@@ -6,7 +6,7 @@
 
 东芝 dynabook G83/HS（11 代 Tiger Lake）黑苹果 EFI，支持 macOS Sequoia（15.8.x）与 macOS Tahoe（26.7+）。基于 OpenCore 1.0.8 RELEASE。
 
-**1.5.3 睡眠与 ACPI 修复**。移除可能导致开盖空闲睡眠卡死的 Wi-Fi 电源管理参数，并修复部分 G83/HS 上导致 `kernel_task` 占满一核的 ACPI 中断风暴。详见 [1.5.3 更新说明](docs/releases/1.5.3.md)。
+**1.5.4 本机 EFI 同步**。更新睡眠、Wi-Fi、蓝牙、声卡和核显组件，加入键盘与触摸板的 Deep Idle 唤醒支持，继续启用读卡器驱动。详见 [1.5.4 更新说明](docs/releases/1.5.4.md)。
 
 ## 1. 最低系统要求
 
@@ -17,7 +17,7 @@
 | macOS Sequoia | 15.8.x |
 | macOS Tahoe | 26.7 或更新 |
 
-- Tahoe：WhateverXe 要求 26.7+。本机旧版 EFI 已在 26.7.2 验证，1.5.3 尚未复测。
+- Tahoe：WhateverXe 要求 26.7+。本机旧版 EFI 已在 26.7.2 验证。
 - Sequoia：1.5.2 已在 macOS 15.8.2 验证，用户在 15.8.3 分别验证了 1.5.3 的两项修复。
 - OpenCore 1.0.8 RELEASE 或等价版本
 
@@ -39,8 +39,8 @@
 
 | 功能 | 状态 | 说明 |
 |------|------|------|
-| Wi-Fi | ✅ | ForbiddenItlwm 0.7.0-beta.2，Sequoia 15.8.2 已验证联网和睡眠唤醒后重连。 |
-| 蓝牙 | ✅ | IntelBluetoothFirmware 2.5.4、BlueToolFixup 和 BTLEAdvFixup 0.9.11；本版未复测外设配对。 |
+| Wi-Fi | ✅ | ForbiddenItlwm 0.7.0-beta.4。旧版在 Sequoia 15.8.2 已验证联网和睡眠唤醒后重连。 |
+| 蓝牙 | ✅ | IntelBluetoothFirmware 2.5.4、BlueToolFixup 和 BTLEAdvFixup 0.9.13。 |
 | AirDrop | ✅ | 已验证 `awdl0` 启动和蓝牙补丁挂钩，双向传文件待实测。 |
 | 有线网卡 | ✅ | IntelMausi |
 | USB | ✅ | USBToolBox + UTBMap 定制端口表 |
@@ -68,7 +68,7 @@
 
 ## 5. WEX（WhateverXe）改进点
 
-本版基于 [WhateverXe 0.8.7](https://github.com/b00t0x/WhateverXe/releases/tag/0.8.7)，使用 [wex-modified-edition 0.8.7](https://github.com/xiananliu/wex-modified-edition/releases/tag/0.8.7)。下表列出 Dynabook G83 的显示修正。
+本版使用从本机 EFI 同步的 Dynabook WhateverXe 构建，驱动版本号为 0.8.7。下表列出 Dynabook G83 的显示修正。
 
 | 解决的问题 | 启动参数 |
 |-----------|---------|
@@ -83,7 +83,7 @@
 
 1. 用磁盘工具（或 `diskutil mount diskXs1`）挂载 EFI 分区，把本仓库的 `EFI` 覆盖过去（机器自带的 Windows 引导目录可保留不动）。
 2. BIOS 设置：关闭 **Secure Boot**即可启动（其他项保持默认）。
-3. **三码替换（必做一次）**：`config.plist` 的 `PlatformInfo→Generic` 中 `SystemSerialNumber / MLB / SystemUUID / ROM` 均为空——请用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 选择 `MacBookPro16,2` 生成后再填入；`ROM` 填 12 位随机 MAC，或从另一台真 Mac 抓取（iMessage 更容易通）。**请勿直接使用网络/他人已发布的 serial**。
+3. **三码替换（必做一次）**。发布版中 `PlatformInfo → Generic` 的 `SystemSerialNumber`、`MLB` 和 `SystemUUID` 留空，`ROM` 使用全零占位。升级时填入自己的原值。首次安装可用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 选择 `MacBookPro16,2` 生成。
 4. **安装核显运行组件（必装）**：进入 macOS 后，安装与本 EFI 配套的 [WhateverXe-Graphics-0.4.6.pkg](https://github.com/b00t0x/WhateverXe-Graphics/releases/download/v0.4.6/WhateverXe-Graphics-0.4.6.pkg)，然后重启。从 Graphics 0.4.5 升级到 0.4.6。EFI 已包含 AMFIAnchor 和 Injector，从旧版合并配置时请移除旧 AMFIPass Mod 的加载项，保持新组件启用。
 5. **安装内置麦克风组件（必装）**：进入 macOS 后，下载并安装 [`TGLDmic-HAL-startup-fix.pkg`](https://github.com/xiananliu/TGLDmic-HAL-Fix/releases/download/hal-startup-fix-1/TGLDmic-HAL-startup-fix.pkg)。修正版会等内核驱动就绪后再向 Core Audio 注册麦克风，针对开机后输入设备偶尔不出现的问题。如果之前装过原版，直接安装修正版即可替换。安装后重启，在“系统设置 → 声音 → 输入”选择 **Internal Microphone (TGLDmic)**。若 macOS 阻止打开安装包，请在“隐私与安全性”中允许，或在 Finder 中右键选择“打开”。
 6. **恢复旧版关闭的睡眠**。更新 EFI 并重启后，如果之前按旧版说明关闭过睡眠，请在终端按需恢复。
@@ -91,7 +91,7 @@
    - 旧版的 `sleep 0` 关闭了空闲自动睡眠。若也想恢复自动睡眠，可执行 `sudo pmset -a sleep 1`，为电池和接电模式启用空闲睡眠计时。也可以用 `-b`（电池）或 `-c`（接电）单独设置。
    - `hibernatemode` 保持为 `0` 即可，旧版已设过的用户无需重复执行。这个值关闭写盘休眠，Deep Idle 仍可用。
 
-   本版睡眠参数为 `-s0ixd3 -s0ixishpm s0ixishdelay=240 -s0ixhdapm s0ixhdapg=0`。本机未识别到可用 ISH，ISH 两项参数未生效。AirDrop 使用 `-btleadv` 和对应系统的 BTLEAdvFixup，`IntelBTPatcher.kext` 在配置中停用。
+   本版睡眠和唤醒参数见 `config.plist` 的 `NVRAM → Add → boot-args`。AirDrop 使用 `-btleadv` 和对应系统的 BTLEAdvFixup，`IntelBTPatcher.kext` 在配置中停用。
 
 ## 7. 关联项目
 
@@ -104,11 +104,11 @@
 | [WhateverXe Graphics](https://github.com/b00t0x/WhateverXe-Graphics) | 核显运行组件（首次进系统必装，见使用说明第 4 条） |
 | [wex-modified-edition](https://github.com/xiananliu/wex-modified-edition) | 本机使用的 WhateverXe 下游修改版（驱动改进细节见其 README） |
 | [VirtualSMC](https://github.com/acidanthera/VirtualSMC) | SMC 模拟（含电池/传感器插件） |
-| [S0ixStandby](https://github.com/labrouss/S0ixStandby) | Deep Idle 睡眠与唤醒（v0.6.22，BSD-3-Clause，许可见 [LICENSE](EFI/OC/Kexts/S0ixStandby.kext/Contents/Resources/LICENSE)） |
+| [S0ixStandby](https://github.com/labrouss/S0ixStandby/releases/tag/v0.9.2) / DeepIdleInputWake | Deep Idle 睡眠与唤醒（S0ixStandby 0.9.2、DeepIdleInputWake 1.1.1） |
 | [AppleALC](https://github.com/acidanthera/AppleALC) | 声卡驱动 |
-| [SimpleHDA](https://github.com/laobamac/SimpleHDA) | macOS Tahoe 原版 AppleHDA 恢复插件（1.0.2，仅在对应系统加载） |
+| [SimpleHDA](https://github.com/laobamac/SimpleHDA/releases/tag/v1.0.3) | macOS Tahoe 原版 AppleHDA 恢复插件（1.0.3，仅在对应系统加载） |
 | [TGLDmic](https://github.com/labrouss/TGLDmic) | Tiger Lake 数字麦克风驱动（BSD-3-Clause；版权归 labrouss 与 TGLDmic contributors；EFI 内含 kext，系统内需安装 HAL pkg） |
-| [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.2) / BTLEAdvFixup | Intel Wi-Fi 和 AirDrop 组件，按 Sequoia / Tahoe 选用各自构建。 |
+| [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) / BTLEAdvFixup | Intel Wi-Fi 和 AirDrop 组件，按 Sequoia / Tahoe 选用各自构建。 |
 | [IntelBluetoothFirmware](https://github.com/lshbluesky/IntelBluetoothFirmware/releases/tag/v2.5.4) | Intel 蓝牙固件加载器。 |
 | [IntelMausi](https://github.com/acidanthera/IntelMausi) | Intel 有线网卡驱动 |
 | [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C) / [VoodooRMI](https://github.com/1Revenger1/VoodooRMI) / [VoodooPS2Controller](https://github.com/acidanthera/VoodooPS2) | 触摸板 / 键盘输入栈 |
