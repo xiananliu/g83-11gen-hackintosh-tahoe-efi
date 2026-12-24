@@ -1088,7 +1088,7 @@
 				<key>BundlePath</key>
 				<string>WhateverXe.kext</string>
 				<key>Comment</key>
-				<string>WhateverXe 0.8.6 Dynabook RELEASE</string>
+				<string>WhateverXe 0.9.0 Dynabook RELEASE</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1628,7 +1628,7 @@
 				<key>BundlePath</key>
 				<string>BTLEAdvFixup-Sequoia.kext</string>
 				<key>Comment</key>
-				<string>BTLEAdvFixup 0.9.13 (Sequoia)</string>
+				<string>BTLEAdvFixup 0.9.15 (Sequoia)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1646,7 +1646,7 @@
 				<key>BundlePath</key>
 				<string>BTLEAdvFixup-Tahoe.kext</string>
 				<key>Comment</key>
-				<string>BTLEAdvFixup 0.9.13 (Tahoe)</string>
+				<string>BTLEAdvFixup 0.9.15 (Tahoe)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1664,7 +1664,7 @@
 				<key>BundlePath</key>
 				<string>ForbiddenItlwm-Tahoe.kext</string>
 				<key>Comment</key>
-				<string>ForbiddenItlwm 0.7.0-beta.4 (Tahoe)</string>
+				<string>ForbiddenItlwm 0.8.0-alpha.2 (Tahoe)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1682,7 +1682,7 @@
 				<key>BundlePath</key>
 				<string>ForbiddenItlwm-Sequoia.kext</string>
 				<key>Comment</key>
-				<string>ForbiddenItlwm 0.7.0-beta.4 (Sequoia)</string>
+				<string>ForbiddenItlwm 0.8.0-alpha.2 (Sequoia)</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -1736,7 +1736,7 @@
 				<key>BundlePath</key>
 				<string>S0ixStandby.kext</string>
 				<key>Comment</key>
-				<string>S0ixStandby v0.9.2 Release</string>
+				<string>S0ixStandby v0.10.23 Release</string>
 				<key>Enabled</key>
 				<true/>
 				<key>ExecutablePath</key>
@@ -2061,7 +2061,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-allow3d -disablegfxfirmware -igfxdvmt -vi2c-force-polling alcid=11 -wex-cdclk-sanitize -wex-edp-rate-auto -wex-blfix -wex-hdmi-clock600 -wex-hdmi-scdc-write -tgldmic -s0ixd3 -btleadv -s0ixishpm s0ixishdelay=240 -s0ixhdapm s0ixhdapg=0 -s0ixlans0ix -s0ixpwrbtnwake -s0ixecfilter s0ixecignore=11, -s0ixrtsxpm -s0ixlanphyreach -s0ixwifipm -s0ixlanpm -itlwmlidwake</string>
+				<string>-allow3d -disablegfxfirmware -igfxdvmt -vi2c-force-polling alcid=11 -wex-cdclk-sanitize -wex-blfix -wex-hdmi-clock600 -wex-hdmi-scdc-write -tgldmic -s0ixd3 -btleadv -s0ixishpm s0ixishdelay=240 -s0ixhdapm s0ixhdapg=0 -s0ixlans0ix -s0ixpwrbtnwake -s0ixecfilter s0ixecignore=11, -s0ixrtsxpm -s0ixlanphyreach -s0ixwifipm -s0ixlanpm -itlwmlidwake -s0ixsataslumber -s0ixsatadevslp s0ixltrignore=0x2</string>
 				<key>csr-active-config</key>
 				<data>
 				AwgAAA==
