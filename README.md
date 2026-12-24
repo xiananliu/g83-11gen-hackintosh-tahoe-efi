@@ -6,7 +6,7 @@
 
 东芝 dynabook G83/HS（11 代 Tiger Lake）黑苹果 EFI，支持 macOS Sequoia（15.8.x）与 macOS Tahoe（26.7+）。基于 OpenCore 1.0.8 RELEASE。
 
-**仓库 main 分支**已更新 Dynabook WhateverXe 0.9.0、S0ixStandby 0.10.23、ForbiddenItlwm 0.8.0-alpha.2 和 BTLEAdvFixup 0.9.15。下载的 [1.5.4 发布包](https://github.com/xiananliu/g83-11gen-hackintosh-tahoe-efi/releases/tag/1.5.4) 对应 [1.5.4 更新说明](docs/releases/1.5.4.md)。
+**1.5.5 更新**。升级 Dynabook WhateverXe 0.9.0，在本机 SATA 系统盘上实现 S0ix 深度待机，并更新 Wi-Fi 和蓝牙驱动。本次睡眠实测使用 SATA SSD，NVMe 待机未验证。详见 [1.5.5 更新说明](docs/releases/1.5.5.md)。
 
 ## 1. 最低系统要求
 
